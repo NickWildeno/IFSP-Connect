@@ -135,5 +135,3 @@ calibrar.addEventListener("click", () => {
     slider.value = mediaIluminancia.toFixed(2);
 });
 
-
-
