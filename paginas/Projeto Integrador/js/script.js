@@ -2,12 +2,22 @@ const conectarArduino = document.getElementById("conectarArduino");
 const valorIluminancia = document.getElementById("iluminancia");
 const resistorAtual = document.getElementById("resistor");
 const estado = document.getElementById("estado");
-const mediaLDR = document.getElementById("mediaLDR");
+const valorApresentado = document.getElementById("valorApresentado");
 const calibrar = document.getElementById("calibrar");
 const slider  = document.getElementById("slider");
 const valorMin = document.getElementById("valorMinimo");
 const valorMax = document.getElementById("valorMaximo");
 const valorCalibrado = document.getElementById("valorCalibrado");
+const mascara = document.getElementById("mascara");
+
+const flashbangSFX = new Audio("sons/flashbang_sfx.mp3");
+const underwaterSFX = new Audio("sons/underwater_sfx.mp3");
+
+flashbangSFX.preload = "auto";
+underwaterSFX.preload = "auto";
+
+console.log("AUDIO 1: ", flashbangSFX, " --- AUDIO 2: ", underwaterSFX);
+
 let porta;
 let valorMinimo = 0.0;
 let valorMaximo = 0.0;
@@ -46,7 +56,7 @@ async function conexaoSerial(){
             if (done){
                 break;
             }
-    
+
             texto += new TextDecoder().decode(value);
             const linhas = texto.split("\n");
             texto = linhas.pop();
@@ -65,12 +75,12 @@ async function conexaoSerial(){
                 }
 
                 resistorAtual.textContent = resistorAuxiliar;
-                valorIluminancia.textContent = iluminancia.toFixed(2);
-                mediaLDR.textContent = mediaIluminancia.toFixed(2) > 0.0? 
+                
+                valorApresentado.textContent = mediaIluminancia.toFixed(2) > 0.0? 
                     mediaIluminancia.toFixed(2) : 
                     "Calculando média, aguarde...";
                 estado.textContent = "Conectado.";
-                if (mediaIluminancia !== 0.0) { calibrar.disabled = false; }
+                if (mediaIluminancia !== 0.0) { calibrar.disabled = false; console.log("IHHHRRAAAAAA!!!!");}
 
                 if (!slider.disabled && Math.abs(slider.value - mediaIluminancia.toFixed(2)) > 5.0){ 
                     slider.value = mediaIluminancia.toFixed(2); 
@@ -80,25 +90,59 @@ async function conexaoSerial(){
                 //valores anomalos
 
                 if (valorMaximo !== 0 && valorMinimo !== 0){
-                    if (iluminancia >  valorMaximo && iluminancia > 1000){
+                    if (iluminancia >  valorMaximo && iluminancia > 600){
                         slider.value = valorMaximo;
+                        valorApresentado.textContent = iluminancia;
 
                         if (!valorAnomalo){
                             //PROGRAMACAO FLASHBANG
+
+                            mascara.animate(
+                                [
+                                    { backgroundColor: "white", opacity: 1 },
+                                    { opacity: 0 }
+                                ],
+                                {
+                                    duration: 5000,
+                                    easing: "ease-out",
+                                    fill: "forwards"
+                                }
+                            );
+
+                            flashbangSFX.currentTime = 0;
+                            flashbangSFX.play().catch(() => { });
+
                             valorAnomalo = true;
                         }
                     }
                     else if (iluminancia < valorMinimo && iluminancia < 10){
                         slider.value = valorMinimo;
+                        valorApresentado.textContent = iluminancia;
 
                         if (!valorAnomalo){
                             //PROGRAMACAO UNDERWATER 
+                            mascara.animate(
+                                [
+                                    {backgroundColor: "#001340", opacity:0.25},
+                                    {opacity: 1 },
+                                    { opacity: 0 }
+                                ],
+                                {
+                                    duration: 9000,
+                                    easing: "ease-out",
+                                    fill: "forwards"
+                                }
+                            );
+
+                            underwaterSFX.currentTime = 0;
+                            underwaterSFX.play().catch(() => { });
+
                             valorAnomalo = true;
                         }
                     }
                 }
 
-                if (valorAnomalo && iluminancia < valorMaximo && iluminancia > 0.0){ valorAnomalo = false; }
+                if (valorAnomalo && iluminancia < valorMaximo && iluminancia > valorMinimo){ valorAnomalo = false; }
           
             }
         }
@@ -134,4 +178,3 @@ calibrar.addEventListener("click", () => {
     
     slider.value = mediaIluminancia.toFixed(2);
 });
-

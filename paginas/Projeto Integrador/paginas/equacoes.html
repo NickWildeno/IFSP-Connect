@@ -2,8 +2,8 @@
 <html lang="pt-br">
 
 <head>
-    <link rel="stylesheet" href="css/css.css">
-    <link rel="icon" type="image/png" href="imagens/logo.png">
+    <link rel="stylesheet" href="../css/css.css">
+    <link rel="icon" type="image/png" href="../imagens/logo.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sensor de Iluminância</title>
@@ -13,7 +13,7 @@
     <header class="header">
         <section class="comeco">
             <a href="#" class="logo">
-                <img src="imagens/logo.png" alt="logo" width="50px">
+                <img src="../imagens/logo.png" alt="logo" width="50px">
             </a>
 
             <nav class="navbar">
@@ -41,7 +41,7 @@
                 iluminância que o atinge é calculada por:</p>
 
             <div class="container-imagem">
-                <img src="imagens/anexo1.jpeg" alt="Fórmula geral do LDR">
+                <img src="../imagens/anexo1.jpeg" alt="Fórmula geral do LDR">
             </div>
 
             <p>Sendo "k" o coeficiente inicial de um LDR, "E" a quantidade de iluminância diretamente no LDR e "&gamma;"
@@ -60,22 +60,22 @@
                 função de &gamma;, descobre-se seu valor. Segue a resolução, onde E1 e E2 são iluminâncias de base
                 genéricas:</p>
 
-            <div class="container-imagem">
-                <img src="imagens/anexo2.jpeg" alt="Resolução do sistema para encontrar gama">
+            <div class="imagem-maior">
+                <img src="../imagens/anexo2.jpeg" alt="Resolução do sistema para encontrar gama">
             </div>
 
             <p>Veja que, sendo E1 = 10 e E2 = 100, log(E2/E1) = log(100/10), o que é a mesma coisa que log(10), ou seja, caso os referenciais escolhidos forem, de fato, estes, a expressão pode ser simplificada
                 para:</p>
 
             <div class="container-imagem">
-                <img src="imagens/anexo3.jpeg" alt="Expressão simplificada">
+                <img src="../imagens/anexo3.jpeg" alt="Expressão simplificada">
             </div>
 
             <p>Já o k pode ser calculado simplesmente pela substituição das variáveis encontradas na fórmula base. Sendo
                 assim:</p>
 
             <div class="container-imagem">
-                <img src="imagens/anexo4.jpeg" alt="Cálculo do coeficiente k">
+                <img src="../imagens/anexo4.jpeg" alt="Cálculo do coeficiente k">
             </div>
 
             <p>Note que, na maioria dos LDRs, a resistência em função da iluminância não é dada de modo linear com
@@ -90,7 +90,7 @@
                 tensão já apresentada previamente, sendo ela:</p>
 
             <div class="container-imagem">
-                <img src="imagens/anexo5.jpeg" alt="Fórmula do divisor de tensão">
+                <img src="../imagens/anexo5.jpeg" alt="Fórmula do divisor de tensão">
             </div>
 
             <p>Com isto, são feitas as substituições de variáveis: Vout representa o valor que chega na entrada
@@ -99,17 +99,28 @@
                 Rldr. Sendo assim, temos:</p>
 
             <div class="container-imagem">
-                <img src="imagens/anexo6.jpeg" alt="Substituição de variáveis">
+                <img src="../imagens/anexo6.jpeg" alt="Substituição de variáveis">
             </div>
 
             <p>Para conseguir a fórmula de conversão de tensão para iluminância, substitui-se Rldr por sua equivalência,
                 e, depois, manipula-se a expressão algebricamente para, enfim, conseguir E em função de VA:</p>
 
-            <div class="container-imagem">
-                <img src="imagens/anexo7.jpeg" alt="Fórmula final de conversão">
+            <div class="imagem-maior">
+                <img src="../imagens/anexo7.jpeg" alt="Fórmula final de conversão" width="500px">
             </div>
+            
 
             <p>E esta é, finalmente, a expressão da iluminância em função da tensão.</p>
+
+            <h3 class="subtitulo">GRÁFICOS</h3>
+
+            <p>Resistência no LDR por iluminância</p>
+
+            <!--ANEXO 1-->
+
+            <p>Iluminância por tensão no resistor auxiliar</p>
+
+            <!--ANEXO 2-->
         </div>
     </main>
     <footer class="rodape">

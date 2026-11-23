@@ -560,17 +560,15 @@ body {
 }
 
 .texto-explicativo img{
-    width: 200px;
     max-width: 100%;
     height: auto;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     background-color: #fff;
     padding: 10px;
-    border: 1px solid #e1e8ed;
     display:block;
     align-items: center;
-    margin-left:400px;
+
 }
 
 .texto-explicativo h3{
@@ -585,4 +583,28 @@ body {
 .texto-explicativo p{
     padding: 0.5rem;
 
+}
+
+#mascara{
+    position: fixed;
+    inset: 0;
+    width:100vw;
+    height:100vh;
+    opacity:0;
+    pointer-events: none;
+}
+.container-imagem{
+    width: 300px;
+    margin-left:350px;
+}
+
+.imagem-maior{
+    width: 500px;
+    margin-left: 300px;
+
+}
+
+.container-imagem1{
+    width: 500px;
+    margin-left:300px;
 }
