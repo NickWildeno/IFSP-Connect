@@ -115,7 +115,7 @@ async function conexaoSerial(){
                             valorAnomalo = true;
                         }
                     }
-                    else if (iluminancia < valorMinimo && iluminancia < 10){
+                    else if (iluminancia < valorMinimo){
                         slider.value = valorMinimo;
                         valorApresentado.textContent = iluminancia;
 
@@ -165,8 +165,8 @@ async function conexaoSerial(){
 
 calibrar.addEventListener("click", () => {
     valorCalibragem = mediaIluminancia.toFixed(2);
-    valorMinimo = 0.25*mediaIluminancia;
-    valorMaximo = 1.25*mediaIluminancia;
+    valorMinimo = 0.5*mediaIluminancia;
+    valorMaximo = 1.75*mediaIluminancia;
 
     slider.disabled = false;
     slider.min = valorMinimo;
